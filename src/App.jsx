@@ -1,30 +1,35 @@
-import { useState } from 'react'
-import './App.css'
-import PersonForm from './components/PersonForm.jsx'
-import PeopleTable from './components/PeopleTable.jsx'
+import { useState } from "react";
+import "./App.css";
+import PersonForm from "./components/PersonForm.jsx";
+import PeopleTable from "./components/PeopleTable.jsx";
 
 function App() {
-  const [person, setPerson] = useState({ place: '', name: '', age: '' })
-  const [people, setPeople] = useState([])
+  const [person, setPerson] = useState({ place: "", name: "", age: "" });
+  const [people, setPeople] = useState([]);
 
   function updatePerson(event) {
-    const { name, value } = event.target
-    setPerson((currentPerson) => ({ ...currentPerson, [name]: value }))
+    const { name, value } = event.target;
+    setPerson((currentPerson) => ({ ...currentPerson, [name]: value }));
   }
 
   function addPerson(event) {
-    event.preventDefault()
-    setPeople((currentPeople) => [...currentPeople, { ...person, id: crypto.randomUUID() }])
-    setPerson({ place: '', name: '', age: '' })
+    event.preventDefault();
+    setPeople((currentPeople) => [
+      ...currentPeople,
+      { ...person, id: crypto.randomUUID() },
+    ]);
+    setPerson({ place: "", name: "", age: "" });
   }
 
   function clearPeople() {
-    setPerson({ place: '', name: '', age: '' })
-    setPeople([])
+    setPerson({ place: "", name: "", age: "" });
+    setPeople([]);
   }
 
   function removePerson(id) {
-    setPeople((currentPeople) => currentPeople.filter((entry) => entry.id !== id))
+    setPeople((currentPeople) =>
+      currentPeople.filter((entry) => entry.id !== id),
+    );
   }
 
   return (
@@ -43,7 +48,7 @@ function App() {
         <PeopleTable people={people} onRemove={removePerson} />
       </section>
     </main>
-  )
+  );
 }
 
-export default App
+export default App;

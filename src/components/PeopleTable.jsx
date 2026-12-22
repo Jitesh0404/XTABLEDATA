@@ -1,6 +1,8 @@
 function PeopleTable({ people, onRemove }) {
   if (people.length === 0) {
-    return <div className="empty-state">No entries yet. Add your first row!</div>
+    return (
+      <div className="empty-state">No entries yet. Add your first row!</div>
+    );
   }
 
   return (
@@ -11,7 +13,9 @@ function PeopleTable({ people, onRemove }) {
             <th scope="col">Place</th>
             <th scope="col">Name</th>
             <th scope="col">Age</th>
-            <th scope="col"><span className="visually-hidden">Actions</span></th>
+            <th scope="col">
+              <span className="visually-hidden">Actions</span>
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -35,7 +39,7 @@ function PeopleTable({ people, onRemove }) {
         </tbody>
       </table>
     </div>
-  )
+  );
 }
 
-export default PeopleTable
+export default PeopleTable;

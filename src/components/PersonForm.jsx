@@ -1,8 +1,8 @@
 const fields = [
-  { name: 'place', label: 'Place', placeholder: 'e.g. Mumbai', type: 'text' },
-  { name: 'name', label: 'Name', placeholder: 'e.g. Akash', type: 'text' },
-  { name: 'age', label: 'Age', placeholder: 'e.g. 24', type: 'number' },
-]
+  { name: "place", label: "Place", placeholder: "e.g. Mumbai", type: "text" },
+  { name: "name", label: "Name", placeholder: "e.g. Akash", type: "text" },
+  { name: "age", label: "Age", placeholder: "e.g. 24", type: "number" },
+];
 
 function PersonForm({ person, onChange, onSubmit, onClear }) {
   return (
@@ -16,7 +16,7 @@ function PersonForm({ person, onChange, onSubmit, onClear }) {
             placeholder={field.placeholder}
             value={person[field.name]}
             onChange={onChange}
-            min={field.name === 'age' ? '1' : undefined}
+            min={field.name === "age" ? "1" : undefined}
             required
           />
         </label>
@@ -25,12 +25,16 @@ function PersonForm({ person, onChange, onSubmit, onClear }) {
         <button className="button button-primary" type="submit">
           Add
         </button>
-        <button className="button button-secondary" type="button" onClick={onClear}>
+        <button
+          className="button button-secondary"
+          type="button"
+          onClick={onClear}
+        >
           Clear
         </button>
       </div>
     </form>
-  )
+  );
 }
 
-export default PersonForm
+export default PersonForm;
